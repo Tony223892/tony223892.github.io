@@ -101,3 +101,21 @@ window.addEventListener('click', function(event) {
         document.body.style.overflow = "auto";
     }
 });
+
+// --- MANO DEI CONTATTI: sale dal fondo quando la sezione appare ---
+(function () {
+    const stage = document.getElementById('hand-stage');
+    if (!stage) return;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        stage.classList.add('hand-in');
+        return;
+    }
+    const io = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            stage.classList.add('hand-in');
+            io.disconnect();
+        }
+    }, { threshold: 0.15 });
+    // osservo la sezione: la mano è ancora sotto il bordo e non sarebbe "visibile"
+    io.observe(stage.closest('section') || stage);
+})();

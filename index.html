@@ -46,16 +46,16 @@
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <div class="stars-background"></div>
-
+    <!-- Stesso cielo animato di main.html -->
+    <canvas id="cosmos" aria-hidden="true"></canvas>
 
     <nav class="nav">
     <div class="logo">PORTFOLIO</div>
     <div class="nav-links">
-        <a href="main.html">HOME</a>
-        <a href="main.html">ABOUT</a> 
-        <a href="main.html">PROGETTI</a>
-        <a href="main.html">CONTATTI</a>
+        <a href="main.html#home" class="warp-link">HOME</a>
+        <a href="main.html#istruzione" class="warp-link">ABOUT</a>
+        <a href="main.html#progetti" class="warp-link">PROGETTI</a>
+        <a href="main.html#contact" class="warp-link">CONTATTI</a>
     </div>
 </nav>
 
@@ -73,5 +73,24 @@
     <div class="scanner-line"></div> </div>
     </div>
 
+    <script src="cosmos.js"></script>
+    <script>
+        // Salto nell'iperspazio verso main.html
+        document.querySelectorAll('.warp-link').forEach((link) => {
+            link.addEventListener('click', (e) => {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                e.preventDefault();
+                document.body.classList.add('warp-leaving');
+                if (window.cosmosWarpOut) window.cosmosWarpOut(1.1);
+                sessionStorage.setItem('warpArrival', '1');
+                setTimeout(() => { window.location.href = link.href; }, 1150);
+            });
+        });
+
+        // Tornando indietro col browser la pagina si ripresenta pulita
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) window.location.reload();
+        });
+    </script>
 </body>
 </html>

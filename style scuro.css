@@ -765,3 +765,133 @@ body {
 /* I link del menu non finiscono sotto la navbar fissa */
 section { scroll-margin-top: 90px; }
 @media (max-width: 900px) { section { scroll-margin-top: 110px; } }
+
+/* =========================================================
+   STILE ARGENTO COSMICO (metallo liquido, coerente con la mano)
+   ========================================================= */
+:root {
+    --chrome: linear-gradient(110deg,
+        #7d8fa5 0%, #ffffff 18%, #b9c7d8 32%, #5d6d80 48%,
+        #eef4fb 62%, #93a5ba 78%, #ffffff 92%, #7d8fa5 100%);
+    --magenta: #ff2fb4;
+}
+
+/* Sfondo stellato animato + scia d'argento */
+#cosmos {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Testo cromato con riflesso che scorre */
+.title,
+.subtitle,
+.hero-text h1 .accent,
+.contact-section h2 .accent-blue {
+    background: var(--chrome);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 12px rgba(0, 210, 255, 0.25));
+    animation: chromeShine 7s linear infinite;
+}
+
+@keyframes chromeShine {
+    from { background-position: 0% 50%; }
+    to   { background-position: 250% 50%; }
+}
+
+/* Bordo di metallo liquido che ruota lentamente */
+@property --edge {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.card,
+.skill-group,
+.lang-card,
+.modal-content {
+    border: 1px solid transparent;
+    background:
+        linear-gradient(#060a11, #060a11) padding-box,
+        conic-gradient(from var(--edge),
+            rgba(0, 210, 255, 0.12),
+            #e8eff8 8%,
+            rgba(0, 210, 255, 0.12) 22%,
+            rgba(255, 255, 255, 0.06) 50%,
+            #8fa1b6 58%,
+            rgba(0, 210, 255, 0.12) 72%) border-box;
+    animation: edgeSpin 9s linear infinite;
+}
+
+@keyframes edgeSpin {
+    to { --edge: 360deg; }
+}
+
+.card:hover,
+.skill-group:hover {
+    border-color: transparent;
+    box-shadow: 0 0 22px rgba(255, 47, 180, 0.18), 0 0 14px rgba(0, 210, 255, 0.25);
+}
+
+/* Piccolo tocco magenta, il colore del cubo AG */
+.badges span:hover {
+    background: var(--magenta);
+    border-color: var(--magenta);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(255, 47, 180, 0.6);
+}
+
+.btn-view:hover,
+.btn-details:hover {
+    box-shadow: 0 0 15px rgba(255, 47, 180, 0.35), 0 0 10px rgba(0, 210, 255, 0.4);
+}
+
+/* Pallini della timeline argentati */
+.timeline-h-item .dot {
+    background: radial-gradient(circle at 35% 30%, #ffffff, #9fb0c3 45%, #4c5a6b 100%);
+}
+
+/* Apparizione delle sezioni durante lo scroll */
+.js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-reveal .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .title, .subtitle, .hero-text h1 .accent, .contact-section h2 .accent-blue,
+    .card, .skill-group, .lang-card, .modal-content { animation: none; }
+    .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ARRIVO DALLA PAGINA INIZIALE: il contenuto emerge mentre le stelle rallentano */
+.warp-arrival .navbar,
+.warp-arrival .hero-content {
+    animation: warpArrive 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.45s backwards;
+}
+
+@keyframes warpArrive {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}

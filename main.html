@@ -4,8 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Antonio Marco Giglietto | Portfolio</title>
+    <meta name="description" content="Antonio Marco Giglietto: studente di Computer Science – Security Engineering all'Università di Bari. Istruzione, progetti (Process Mining, Unity, Oracle DB, Web) e contatti.">
+    <meta name="author" content="Antonio Marco Giglietto">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://tony223892.github.io/main.html">
 
-    <!-- RIGA DA AGGIUNGERE PER IL LOGO -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Antonio Marco Giglietto | Portfolio">
+    <meta property="og:description" content="Istruzione, progetti e contatti di Antonio Marco Giglietto – Cybersecurity &amp; AI.">
+    <meta property="og:url" content="https://tony223892.github.io/main.html">
+    <meta property="og:image" content="https://tony223892.github.io/tua-foto.jpg">
+    <meta property="og:locale" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="icon" type="image/png" href="favicon.png?v=2">
 
     <link rel="stylesheet" href="style scuro.css">
@@ -22,6 +33,7 @@
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#istruzione">Istruzione</a></li>
+                <li><a href="#competenze">Competenze</a></li>
                 <li><a href="#progetti">Progetti</a></li>
                 <li><a href="#contact">Contatti</a></li>
             </ul>
@@ -32,7 +44,7 @@
         <div class="hero-content">
             <div class="hero-text">
                 <h1>Ciao, sono <span class="accent"> Antonio Marco Giglietto </span></h1>
-                <p class="tagline">Sviluppatore | Innovatore | Sognatore</p>
+                <p class="tagline">Security Engineering · AI for Cybersecurity · Software Development</p>
                 <p class="bio">
                     Specializzando in Cybersecurity e Intelligenza Artificiale. 
                     Amo trasformare sfide complesse in architetture sicure e all'avanguardia.
@@ -44,7 +56,7 @@
                 <div class="jarvis-hud-container">
                     <canvas id="visualizerCanvas"></canvas>
                     <div class="glow-circle-jarvis">
-                        <img src="tua-foto.jpg" alt="Foto Profilo">
+                        <img src="tua-foto.jpg" alt="Antonio Marco Giglietto">
                     </div>
                 </div>
             </div> 
@@ -84,6 +96,94 @@
                     <p>Europäische Schule München</p>
                     <button class="btn-details" onclick="openModal('modal-diploma')">Esplora dettagli</button>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="competenze" class="section">
+        <h2 class="title">Competenze</h2>
+
+        <div class="skills-grid">
+            <div class="skill-group">
+                <h3><i class="fas fa-shield-halved"></i> Cybersecurity</h3>
+                <div class="badges">
+                    <span>Secure Software Design</span>
+                    <span>Analisi del Rischio</span>
+                    <span>Threat Mitigation</span>
+                    <span>AI for Security</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3><i class="fas fa-brain"></i> AI &amp; Data</h3>
+                <div class="badges">
+                    <span>Machine Learning</span>
+                    <span>Process Mining</span>
+                    <span>PM4Py</span>
+                    <span>Pandas</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3><i class="fas fa-code"></i> Linguaggi</h3>
+                <div class="badges">
+                    <span>Python</span>
+                    <span>Java</span>
+                    <span>C#</span>
+                    <span>SQL / PL-SQL</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3><i class="fas fa-database"></i> Database &amp; Backend</h3>
+                <div class="badges">
+                    <span>Oracle (ORDBMS)</span>
+                    <span>JDBC</span>
+                    <span>JSP</span>
+                    <span>Apache Tomcat</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3><i class="fas fa-gamepad"></i> Game &amp; Web</h3>
+                <div class="badges">
+                    <span>Unity 3D</span>
+                    <span>VR</span>
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3><i class="fas fa-screwdriver-wrench"></i> Strumenti</h3>
+                <div class="badges">
+                    <span>Git &amp; GitHub</span>
+                    <span>Google Colab</span>
+                    <span>Lavoro in team</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="subtitle">Lingue</h3>
+        <div class="languages-grid">
+            <div class="lang-card">
+                <div class="lang-head"><span class="lang-name">Italiano</span><span class="lang-level">Madrelingua</span></div>
+                <div class="lang-bar"><div class="lang-fill" style="--w: 100%"></div></div>
+            </div>
+            <div class="lang-card">
+                <div class="lang-head"><span class="lang-name">Tedesco</span><span class="lang-level">C1</span></div>
+                <div class="lang-bar"><div class="lang-fill" style="--w: 85%"></div></div>
+                <p class="lang-note">17 anni vissuti in Germania</p>
+            </div>
+            <div class="lang-card">
+                <div class="lang-head"><span class="lang-name">Inglese</span><span class="lang-level">B2</span></div>
+                <div class="lang-bar"><div class="lang-fill" style="--w: 72%"></div></div>
+                <p class="lang-note">Uso quotidiano in ambito accademico e tecnico</p>
+            </div>
+            <div class="lang-card">
+                <div class="lang-head"><span class="lang-name">Spagnolo</span><span class="lang-level">A2</span></div>
+                <div class="lang-bar"><div class="lang-fill" style="--w: 35%"></div></div>
             </div>
         </div>
     </section>
@@ -312,7 +412,7 @@
 
                 <hr style="border: 0; border-top: 1px solid rgba(0, 210, 255, 0.1); margin: 20px 0;">
                 
-                <p style="margin-bottom: 20px;"><strong>Tecnologie:</strong> Java / C# (o la tecnologia che hai usato), Game Logic, UI Design.</p>
+                <p style="margin-bottom: 20px;"><strong>Tecnologie:</strong> Java / C#, Game Logic, UI Design.</p>
                 
                 <a href="https://github.com/Tony223892/Ataxx" target="_blank" class="btn-main" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px;">
                     <i class="fab fa-github"></i> VEDI SU GITHUB

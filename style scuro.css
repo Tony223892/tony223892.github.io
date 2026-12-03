@@ -600,3 +600,168 @@ body {
 .contact-buttons i {
     font-size: 20px;
 }
+/* ===================== COMPETENZE ===================== */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.skill-group {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    border-radius: 10px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.skill-group:hover {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.25);
+    transform: translateY(-4px);
+}
+
+.skill-group h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: var(--neon-blue);
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.badges span {
+    padding: 6px 14px;
+    border: 1px solid rgba(0, 210, 255, 0.35);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    background: rgba(0, 210, 255, 0.06);
+    transition: 0.3s;
+}
+
+.badges span:hover {
+    background: var(--neon-blue);
+    color: var(--bg-color);
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* ===================== LINGUE ===================== */
+.subtitle {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    color: var(--neon-blue);
+    font-size: 1.6rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 80px 0 40px;
+}
+
+.languages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.lang-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    border-radius: 10px;
+    padding: 20px 22px;
+}
+
+.lang-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+}
+
+.lang-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+}
+
+.lang-level {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: var(--neon-blue);
+}
+
+.lang-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.lang-fill {
+    width: var(--w);
+    height: 100%;
+    background: linear-gradient(90deg, var(--deep-blue), var(--neon-blue));
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.lang-note {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #8aa4b8;
+}
+
+/* ===================== VERSIONE MOBILE ===================== */
+@media (max-width: 900px) {
+    /* Navbar su due righe: logo sopra, link sotto */
+    .nav-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .navbar { padding: 12px 0; }
+    .navbar ul {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .navbar a { font-size: 11px; }
+
+    /* Hero: foto sopra, testo sotto, tutto centrato */
+    .hero { padding-top: 130px; }
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 0;
+    }
+    .hero-text h1 { font-size: 2rem; }
+    .tagline { font-size: 1.15rem; }
+
+    /* Il cerchio animato: dimensioni ridotte (canvas = 2x il cerchio della foto) */
+    .hero-image { width: 100%; }
+    .jarvis-hud-container { width: 100%; height: 400px; }
+    #visualizerCanvas { width: 400px !important; height: 400px !important; }
+    .glow-circle-jarvis { width: 200px; height: 200px; }
+
+    .section { padding: 70px 20px; }
+    .title { font-size: 1.8rem; margin-bottom: 50px; }
+    .card { min-width: 0; }
+    .modal-content { width: 92%; padding: 22px; margin: 8% auto; }
+    .contact-section h2 { font-size: 28px; }
+}
+
+@media (max-width: 420px) {
+    .jarvis-hud-container { height: 340px; }
+    #visualizerCanvas { width: 340px !important; height: 340px !important; }
+    .glow-circle-jarvis { width: 170px; height: 170px; }
+    .hero-text h1 { font-size: 1.7rem; }
+    .skills-grid, .languages-grid { grid-template-columns: 1fr; }
+}
+
+/* I link del menu non finiscono sotto la navbar fissa */
+section { scroll-margin-top: 90px; }
+@media (max-width: 900px) { section { scroll-margin-top: 110px; } }

@@ -219,3 +219,23 @@ body {
         100% { bottom: -10px; left: 35%; opacity: 1; }
     }
 }
+/* NOME SOTTO IL TITOLO (SEO + identità) */
+.owner-name {
+    margin-top: 25px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(11px, 1.1vw, 15px);
+    letter-spacing: 3px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: titleFadeIn 1s ease-out forwards 2.4s;
+}
+
+.owner-name span {
+    display: block;
+    color: #00d2ff;
+    font-size: 0.85em;
+    letter-spacing: 4px;
+}

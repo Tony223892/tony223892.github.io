@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tony223892.github.io/sitemap.xml
